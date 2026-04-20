@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz - Abelhas Solitárias</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f4c542, #ffeb99);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 500px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .start { background: #28a745; color: white; }
+    .pause { background: #ffc107; }
+    .resume { background: #007bff; color: white; }
+
+    button:hover {
+      opacity: 0.8;
+    }
+
+    .question {
+      font-size: 18px;
+      margin: 20px 0;
+    }
+
+    .answers button {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+      background: #eee;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .score {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>TRABALHO DE BIOLOGIA</h1>
+  <div class="subtitle">3º ANO CGSN</div>
+
+  <div id="menu">
+    <button class="start" onclick="startGame()">Iniciar Quiz</button>
+  </div>
+
+  <div id="quiz" class="hidden">
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+
+    <button class="pause" onclick="pauseGame()">Pausar</button>
+    <button class="resume hidden" onclick="resumeGame()" id="resumeBtn">Continuar</button>
+
+    <div class="score" id="score"></div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      question: "O que são abelhas solitárias?",
+      answers: [
+        "Abelhas que vivem em grandes colônias",
+        "Abelhas que vivem e trabalham sozinhas",
+        "Abelhas que não produzem mel",
+        "Insetos que não polinizam"
+      ],
+      correct: 1
+    },
+    {
+      question: "Quais espécies de abelhas solitárias existem?",
+      answers: [
+        "Apenas Apis mellifera",
+        "Mamíferos polinizadores",
+        "Abelhas como mamangavas, cortadeiras e carpinteiras",
+        "Somente abelhas africanas"
+      ],
+      correct: 2
+    },
+    {
+      question: "Como ajudam na polinização?",
+      answers: [
+        "Não ajudam",
+        "Destroem flores",
+        "Transportam pólen entre flores",
+        "Apenas produzem mel"
+      ],
+      correct: 2
+    },
+    {
+      question: "Como ocorre a nidificação das abelhas solitárias?",
+      answers: [
+        "Vivem em colmeias grandes",
+        "Usam buracos no solo, madeira ou caules",
+        "Vivem na água",
+        "Não constroem ninhos"
+      ],
+      correct: 1
+    }
+  ];
+
+  let currentQuestion = 0;
+  let score = 0;
+  let paused = false;
+
+  function startGame() {
+    document.getElementById("menu").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+    showQuestion();
+  }
+
+  function showQuestion() {
+    if (currentQuestion >= questions.length) {
+      document.getElementById("question").innerText = "Quiz finalizado!";
+      document.getElementById("answers").innerHTML = "";
+      document.getElementById("score").innerText = "Pontuação final: " + score;
+      return;
+    }
+
+    const q = questions[currentQuestion];
+    document.getElementById("question").innerText = q.question;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+      const btn = document.createElement("button");
+      btn.innerText = answer;
+      btn.onclick = () => checkAnswer(index);
+      answersDiv.appendChild(btn);
+    });
+
+    document.getElementById("score").innerText = "Pontuação: " + score;
+  }
+
+  function checkAnswer(index) {
+    if (paused) return;
+
+    if (index === questions[currentQuestion].correct) {
+      score++;
+    }
+
+    currentQuestion++;
+    showQuestion();
+  }
+
+  function pauseGame() {
+    paused = true;
+    document.getElementById("resumeBtn").classList.remove("hidden");
+  }
+
+  function resumeGame() {
+    paused = false;
+    document.getElementById("resumeBtn").classList.add("hidden");
+  }
+</script>
+
+</body>
+</html>
